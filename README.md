@@ -16,3 +16,7 @@ python -m streamlit run app.py
 Uses the existing copy of S. Matzka’s [AI4I 2020 Predictive Maintenance Dataset](https://doi.org/10.24432/C5HS5C), a synthetic benchmark. The random forest uses process measurements, product type and derived load features. Identifiers and the five failure-mode labels are excluded from the inputs. Training and evaluation use disjoint contiguous record-ID blocks. These identifiers do not establish elapsed time. Evaluation measures current failure classification, with no validated lead time or remaining-life estimate.
 
 Dataset license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Vercel dashboard
+
+The static dashboard in `public/` uses the same held-out readings and scores as the Python app. Run `python export_web.py` after updating the dataset or model, then commit the regenerated snapshot. Run `python -m http.server 8000 --directory public` for local preview. Vercel serves the committed files directly.

@@ -1,0 +1,40 @@
+* {box-sizing:border-box}
+:root {font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;color:#16292d;background:#f2f4f1}
+body {margin:0}
+.wrap {width:min(1180px,92%);margin:auto}
+header {background:#fff;border-bottom:1px solid #cdd6d1}
+.top,.row {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.top {min-height:70px}
+a {color:inherit;text-underline-offset:4px}
+.brand {font-size:1.35rem;font-weight:750;text-decoration:none;letter-spacing:-.05em}
+.brand i {font-style:normal;background:#cff186;border-radius:7px;padding:0 8px;color:#243529}
+.hero {margin:28px 0;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;padding:clamp(24px,4vw,56px);background:#192f35;color:#fff;border-radius:12px}
+.eyebrow,.ends,.pages,#summary {font: .88rem ui-monospace,monospace}
+.eyebrow {color:#d0e996;letter-spacing:.08em}
+h1 {font-size:clamp(2.6rem,6vw,5.1rem);line-height:1;margin:14px 0;letter-spacing:-.065em}
+.hero p:last-child {color:#e1e8e8;line-height:1.55}
+.instrument {background:#273f44;border:1px solid #587075;padding:20px;border-radius:8px}
+.instrument output {font:2rem ui-monospace,monospace;color:#daf597}
+input[type=range] {width:100%;accent-color:#d2eb8e;margin:16px 0;cursor:pointer}
+.ends {font-size:.78rem;color:#dbe3db}
+.metrics {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 24px}
+.metrics section,.panel {border:1px solid #cbd4ce;background:white;border-radius:10px}
+.metrics section {padding:clamp(12px,2vw,26px);border-top:4px solid #6b9076}
+.metrics section:nth-child(2){border-top-color:#c06f38}
+.metrics section:nth-child(3){border-top-color:#6889a2}
+.metrics h2 {font-size:1rem;font-weight:550;margin:0}
+.metrics strong {font:600 clamp(2rem,4vw,3.4rem) ui-monospace,monospace}
+.panel {overflow:hidden}
+.controls,.pages {padding:16px 20px;flex-wrap:wrap}
+h2 {letter-spacing:-.03em}
+.controls h2 {margin:0}
+select,button {font:inherit;color:#20353b;background:white;border:1px solid #aabbb4;padding:8px;border-radius:5px}
+button {cursor:pointer}
+button:disabled {opacity:.45;cursor:default}
+.scroll {overflow:auto}
+table {border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td {padding:10px 14px;text-align:left;border-bottom:1px solid #e1e6e2}
+th {background:#eef2ed;font-size:.86rem}
+#method {margin:32px 0 50px;max-width:74ch;line-height:1.6}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:8px}.metrics{gap:6px}.metrics h2{font-size:.87rem}.top{gap:8px}.ends{font-size:.72rem}}
