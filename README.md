@@ -20,3 +20,5 @@ Dataset license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 ## Vercel dashboard
 
 The static dashboard in `public/` uses the same held-out readings and scores as the Python app. Run `python export_web.py` after updating the dataset or model, then commit the regenerated snapshot. Run `python -m http.server 8000 --directory public` for local preview. Vercel serves the committed files directly.
+
+The Vercel home page checks one user-entered machine reading with an explainable decision tree. Run `python export_inspection.py` to regenerate its rule set, example readings and evaluation counts. The separate `/evaluation.html` dashboard retains the original random forest threshold experiment. Both models use the same ordered training and evaluation blocks.

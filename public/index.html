@@ -1,20 +1,15 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#192c32"><title>ShiftCheck · Maintenance alert review</title>
-<link rel="stylesheet" href="./style.css"><script type="module" src="./dashboard.mjs"></script>
-</head>
-<body>
-<header><div class="wrap top"><a href="./" class="brand"><i aria-hidden="true">≋</i> ShiftCheck</a><a href="#method">Evaluation notes</a></div></header>
+<meta name="theme-color" content="#173947"><title>ShiftCheck · Machine condition check</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./inspection.css">
+<script type="module" src="./inspection.mjs"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="./"><i aria-hidden="true">≋</i> ShiftCheck</a><a href="./evaluation.html">Model evaluation</a></div></header>
 <main class="wrap">
-<section class="hero"><div><p class="eyebrow">AI4I 2020 / MACHINE FAILURE</p><h1>Alert review</h1><p>Set a threshold and see which failures your alerts catch.</p></div>
-<div class="instrument"><div class="row"><label for="threshold">Alert threshold</label><output id="value" for="threshold">0.35</output></div>
-<input id="threshold" type="range" min="0" max="100" step="1" value="35" disabled><div class="row ends"><span>0.00 · More alerts</span><span>1.00 · Fewer alerts</span></div></div></section>
-<p id="summary" role="status">Loading scored readings…</p>
-<div class="metrics"><section><h2>Failures caught</h2><strong id="caught">—</strong></section><section><h2>Missed failures</h2><strong id="missed">—</strong></section><section><h2>False alarms</h2><strong id="false">—</strong></section></div>
-<section class="panel"><div class="row controls"><h2>Machine readings</h2><label>Show <select id="filter"><option value="alerts">All alerts</option><option value="missed">Missed failures</option><option value="all">All readings</option></select></label></div>
-<div class="scroll"><table><caption class="sr">Held-out readings, highest failure score first</caption><thead><tr><th>Reading</th><th>Type</th><th>RPM</th><th>Torque (Nm)</th><th>Wear (min)</th><th>Score</th><th>Alert</th><th>Recorded failure</th></tr></thead><tbody id="readings"></tbody></table></div>
-<div class="row pages"><span id="range"></span><div><button id="prev" disabled>Previous</button> <button id="next" disabled>Next</button></div></div></section>
-<section id="method"><h2>Evaluation notes</h2><p>The random forest trains on the first 8,000 simulated records in ID order and scores the last 2,000. Scores describe failure at the recorded operating point. Move the threshold to explore the trade-off on this evaluation set.</p><p id="quality"></p><a href="https://doi.org/10.24432/C5HS5C">Dataset · S. Matzka, UCI</a></section>
+<section class="intro"><p class="eyebrow">PREDICTIVE MAINTENANCE</p><h1>Machine condition check</h1><p>Enter a machine reading to check for signs of failure. To see how it works, try the high-load example.</p></section>
+<div class="desk">
+<section class="sheet"><h2>Machine readings</h2><div class="examples"><button id="routine" disabled>Routine example</button><button id="load" disabled>High-load example</button></div>
+<form id="check"><div id="inputs"></div><button id="submit" disabled>Check condition</button></form></section>
+<section class="sheet result" aria-labelledby="result-heading"><p class="eyebrow">INSPECTION RESULT</p><h2 id="result-heading" aria-live="polite">Loading model…</h2><p id="message"></p><p id="evidence"></p><details id="path-box" hidden><summary>Which readings led to this result?</summary><ul id="path"></ul></details></section></div>
+<section class="method"><h2>What this check measures</h2><p>A decision tree groups similar operating readings from a simulated milling machine. A group is flagged for review if at least 35% of its training readings recorded a failure. The result describes the current reading. The data does not tell us how many days a machine has left.</p><p id="validation"></p><a href="https://doi.org/10.24432/C5HS5C">AI4I 2020 dataset · UCI</a></section>
 </main></body></html>
