@@ -2,6 +2,8 @@
 
 An independent maintenance alert evaluation app. Move the score threshold to compare failures caught, failures missed and false alarms. Inspect the individual readings behind each count.
 
+[![ShiftCheck machine condition check](https://github.com/user-attachments/assets/4ca90ad5-76e3-4c9e-8aff-e84653069d53)](https://shiftcheck-one.vercel.app/)
+
 ## Run locally
 
 From the repository root, using Python 3.11 or 3.12, run:
