@@ -38,3 +38,6 @@ th {background:#eef2ed;font-size:.86rem}
 #method {margin:32px 0 50px;max-width:74ch;line-height:1.6}
 .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:720px){.hero{grid-template-columns:1fr;gap:8px}.metrics{gap:6px}.metrics h2{font-size:.87rem}.top{gap:8px}.ends{font-size:.72rem}}
+
+.skip-content { position: absolute; left: -10000px; }
+.skip-content:focus { position: fixed; left: 1rem; top: 1rem; padding: .65rem 1rem; z-index: 1000; background: white; color: #111; }
